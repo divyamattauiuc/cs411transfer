@@ -1,0 +1,32 @@
+.cm-tools {
+  max-width: 68rem;
+  margin: 2rem auto;
+  padding: 1.25rem;
+  border: 1px solid #ccd4df;
+  border-radius: .75rem;
+  background: #fff;
+  color: #171d28;
+  text-align: left;
+}
+.cm-tools form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+}
+.cm-tools input, .cm-tools textarea, .cm-tools select {
+  display: block;
+  max-width: 100%;
+  font: inherit;
+}
+.cm-tools button { font: inherit; cursor: pointer; }
+.cm-tools .cm-list { padding: 0; list-style: none; }
+.cm-tools .cm-list > li {
+  padding: .75rem 0;
+  border-bottom: 1px solid #e1e6ee;
+}
+.cm-tools .cm-list > li > strong { display: inline-block; margin: .25rem .75rem .5rem 0; }
+.cm-tools details { margin-top: .75rem; }
+.cm-tools [data-status]:empty { display: none; }
+.cm-tools table { width: 100%; border-collapse: collapse; }
+.cm-tools th, .cm-tools td { padding: .5rem; text-align: left; border-bottom: 1px solid #e1e6ee; }

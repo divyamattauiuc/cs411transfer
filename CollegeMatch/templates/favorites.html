@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Favorites | CollegeMatch</title>
   <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/script.js" defer></script>
+  <script src="/static/script.js?v=integrated-1" defer></script>
+  <link rel="stylesheet" href="/static/institution_features.css">
 </head>
 <body data-page="favorites">
   <header class="site-header">
@@ -14,11 +15,22 @@
     <div class="avatar" aria-label="User profile placeholder">CM</div>
   </header>
   <main class="page-container">
-    <div class="section-heading favorites-heading"><div><h1>My Favorites</h1><p id="favorites-count" class="muted">Your saved universities will appear here.</p></div><a class="button button-primary" href="/compare" id="compare-favorites">Compare Saved Universities</a></div>
+    <div class="section-heading favorites-heading"><div><h1>My Favorites</h1><p id="favorites-count" class="muted">Your saved universities will appear here.</p></div><a class="button button-primary" href="/compare" id="compare-favorites">Compare up to 3 Top Favorites</a></div>
+    <p id="page-status" role="status" class="muted"></p>
     <div id="favorites-list" class="favorites-list" aria-live="polite">
       <div class="empty-state"><h2>No favorites yet</h2><p class="muted">Explore universities and save your favorites to see them here.</p><a class="button button-outline" href="/">Explore Universities</a></div>
       <!-- JavaScript teammate: replace this empty state with saved university cards. -->
     </div>
+    <section class="panel insights-panel" aria-labelledby="insights-title">
+      <h2 id="insights-title">Major Insights</h2>
+      <form id="insights-form" class="search-form">
+        <label class="sr-only" for="major-insights-keyword">Major keyword</label>
+        <input type="search" id="major-insights-keyword" name="keyword" placeholder="Search for a major across your favorites" maxlength="255" required>
+        <button type="submit" class="button button-primary">Find Matching Majors</button>
+      </form>
+      <p id="insights-summary" role="status"></p>
+      <ul id="insights-programs"></ul>
+    </section>
   </main>
 </body>
 </html>

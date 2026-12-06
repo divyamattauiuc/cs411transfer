@@ -8,18 +8,18 @@ from flask import Flask, jsonify, render_template, request
 app = Flask(__name__)
 
 
+import os
+import pymysql
+
 def db_connection():
+    """Establish a database connection using environment variables."""
     return pymysql.connect(
-        host=os.environ["DB_HOST"],
-        port=int(os.getenv("DB_PORT", "3306")),
-        user=os.environ["DB_USER"],
-        password=os.environ["DB_PASSWORD"],
-        database=os.getenv("DB_NAME", "college_explorer"),
-        cursorclass=pymysql.cursors.DictCursor,
-        connect_timeout=10,
-        read_timeout=20,
-        autocommit=True,
-        ssl_ca=os.getenv("DB_SSL_CA") or None,
+        host=os.environ.get("DB_HOST", "127.0.0.1"),
+        port=int(os.environ.get("DB_PORT", 3306)),
+        user=os.environ.get("DB_USER", "root"),
+        password=os.environ.get("DB_PASSWORD", ""),
+        database=os.environ.get("DB_NAME", "college_explorer"),
+        cursorclass=pymysql.cursors.DictCursor
     )
 
 
@@ -102,6 +102,13 @@ def health():
         return jsonify({"database": "unavailable"}), 503
     return jsonify({"database": "connected"})
 
+
+from favorites_features import register_favorites_features
+register_favorites_features(app, db_connection)
+
+
+from institution_features import register_institution_features
+register_institution_features(app, db_connection)
 
 if __name__ == "__main__":
     app.run(debug=os.getenv("FLASK_DEBUG") == "1")

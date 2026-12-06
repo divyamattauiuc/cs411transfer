@@ -1,0 +1,41 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='collegematch_features.css') }}">
+<section id="collegematch-database-tools" class="cm-tools" aria-labelledby="cm-tools-title"
+         data-search-url="{{ url_for('universities') }}"
+         data-favorites-url="{{ url_for('collegematch_features.list_favorites') }}"
+         data-insights-url="{{ url_for('collegematch_features.major_insights') }}"
+         data-compare-url="{{ url_for('collegematch_features.compare_favorites') }}"
+         {% if request.endpoint == 'explore' %}data-page="search"
+         {% elif request.endpoint == 'favorites' %}data-page="favorites"
+         {% else %}data-page="compare"{% endif %}>
+  {% if request.endpoint == 'explore' %}
+    <h2 id="cm-tools-title">Find schools to save</h2>
+    <p><a href="{{ url_for('favorites') }}#collegematch-database-tools">View saved schools</a></p>
+    <form data-action="search">
+      <label>University name <input name="name" type="search"></label>
+      <label>Major <input name="major" type="search"></label>
+      <button type="submit">Search schools</button>
+    </form>
+    <ul class="cm-list" data-results></ul>
+  {% elif request.endpoint == 'favorites' %}
+    <h2 id="cm-tools-title">Saved schools</h2>
+    <p><a href="{{ url_for('explore') }}#collegematch-database-tools">Find schools to save</a>
+      · <a href="{{ url_for('compare') }}#collegematch-database-tools">Compare saved schools</a></p>
+    <ul class="cm-list" data-results></ul>
+    <h3>Major insights</h3>
+    <form data-action="insights">
+      <label>Major keyword <input name="keyword" type="search" required maxlength="255"></label>
+      <button type="submit">Find matching majors</button>
+    </form>
+    <p data-summary></p>
+    <div data-insights></div>
+  {% else %}
+    <h2 id="cm-tools-title">Compare saved schools</h2>
+    <p><a href="{{ url_for('favorites') }}#collegematch-database-tools">Manage saved schools</a></p>
+    <h3>Programs and degree levels</h3>
+    <div data-results></div>
+    <h3>Programs shared by at least two saved schools</h3>
+    <div data-shared></div>
+  {% endif %}
+  <p role="status" data-status></p>
+</section>
+<script defer src="{{ url_for('static', filename='collegematch_features.js') }}"></script>

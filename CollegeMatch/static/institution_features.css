@@ -1,0 +1,26 @@
+.favorite-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: end;
+  margin: .75rem 0;
+}
+.favorite-editor textarea,
+.favorite-editor select {
+  display: block;
+  margin-top: .25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+  padding: .5rem;
+  font: inherit;
+}
+.favorite-editor textarea {
+  width: min(100%, 28rem);
+  min-height: 3.5rem;
+}
+.favorite-editor label:first-child { flex: 1 1 18rem; }
+.insights-panel { margin-top: 1.5rem; }
+.metric-chart { display: grid; gap: 1rem; }
+.metric-bar { display: grid; grid-template-columns: 1fr auto; gap: .3rem .75rem; }
+.metric-bar meter { grid-column: 1 / -1; width: 100%; }
+#page-status:empty, #filter-status:empty { display: none; }

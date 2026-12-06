@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Explore Universities | CollegeMatch</title>
   <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/script.js" defer></script>
+  <script src="/static/script.js?v=integrated-1" defer></script>
+  <link rel="stylesheet" href="/static/institution_features.css">
 </head>
 <body data-page="explore">
   <header class="site-header">
@@ -36,26 +37,27 @@
         <div class="filter-group">
           <label for="tuition-filter">Maximum Annual Tuition</label>
           <div class="range-heading"><span>$0</span><output id="tuition-value" for="tuition-filter">$60,000</output></div>
-          <input type="range" id="tuition-filter" name="max_tuition" min="0" max="60000" step="1000" value="60000">
+          <input type="range" id="tuition-filter" name="max_tuition" data-metrics min="0" max="60000" step="1000" value="60000">
         </div>
         <div class="filter-group">
-          <label for="earnings-filter">Minimum Postgraduate Earnings (10yr)</label>
+          <label for="earnings-filter">Minimum Median Earnings (10 Years After Entry)</label>
           <div class="range-heading"><output id="earnings-value" for="earnings-filter">$0</output><span>$140,000</span></div>
-          <input type="range" id="earnings-filter" name="min_earnings" min="0" max="140000" step="5000" value="0">
+          <input type="range" id="earnings-filter" name="min_earnings" data-metrics min="0" max="140000" step="5000" value="0">
         </div>
         <div class="filter-group">
-          <label for="location-filter">Location (State/Region)</label>
-          <select id="location-filter" name="location"><option value="">All Regions</option><option value="IL">Illinois</option><option value="CA">California</option><option value="MI">Michigan</option><option value="GA">Georgia</option><option value="WA">Washington</option><option value="TX">Texas</option></select>
+          <label for="location-filter">State</label>
+          <select id="location-filter" name="location" data-metrics><option value="">All Regions</option><option value="IL">Illinois</option><option value="CA">California</option><option value="MI">Michigan</option><option value="GA">Georgia</option><option value="WA">Washington</option><option value="TX">Texas</option></select>
         </div>
         <div class="filter-group">
           <label for="size-filter">School Size</label>
-          <select id="size-filter" name="size"><option value="">All Sizes</option><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
+          <select id="size-filter" name="size" data-metrics><option value="">All Sizes</option><option value="small">Small (under 5,000)</option><option value="medium">Medium (5,000–14,999)</option><option value="large">Large (15,000 or more)</option></select>
         </div>
         <div class="filter-group">
           <label for="acceptance-filter">Maximum Acceptance Rate</label>
           <div class="range-heading"><span>0%</span><output id="acceptance-value" for="acceptance-filter">100%</output></div>
-          <input type="range" id="acceptance-filter" name="max_acceptance" min="0" max="100" step="1" value="100">
+          <input type="range" id="acceptance-filter" name="max_acceptance" data-metrics min="0" max="100" step="1" value="100">
         </div>
+        <p id="filter-status" class="muted" role="status"></p>
         <div class="filter-actions">
           <button type="reset" class="button button-outline" id="clear-filters">Clear</button>
           <button type="submit" class="button button-primary" id="apply-filters">Apply Filters</button>
@@ -76,7 +78,7 @@
           <select id="sort-select"><option value="best-match">Best Match</option><option value="name">Name (A–Z)</option><option value="tuition-asc">Tuition: Low to High</option></select>
         </label>
       </div>
-      <p id="results-status" class="muted" role="status">University results will appear below when the database is connected.</p>
+      <p id="page-status" class="muted" role="status">University results will appear below when the database is connected.</p>
       <div id="university-results" class="university-grid" aria-live="polite">
         <!-- JavaScript teammate: insert university cards here using real API data. -->
       </div>
